@@ -30,8 +30,9 @@ void main() {
     };
     final product = Product.fromJson(json);
 
-    expect(product.tags, isEmpty);
     expect(product.brand, isNull);
     expect(product.price, 10.0);
+    // Decision: a missing "tags" key becomes an empty list.
+    expect(product.tags, isEmpty);
   });
 }

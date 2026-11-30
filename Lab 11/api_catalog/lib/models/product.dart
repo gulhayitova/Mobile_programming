@@ -18,10 +18,12 @@ class Product {
   const Product({
     required this.id,
     required this.title,
+    required this.description,
     required this.price,
     required this.rating,
     required this.tags,
     required this.thumbnail,
+    required this.images,
     required this.dimensions,
     required this.reviews,
     this.brand,
@@ -29,22 +31,27 @@ class Product {
 
   final int id;
   final String title;
+  final String description;
   final double price;
   final double rating;
   final String? brand;
   final List<String> tags;
   final String thumbnail;
+  final List<String> images;
   final Dimensions dimensions;
   final List<Review> reviews;
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
         id: json['id'] as int,
         title: json['title'] as String,
+        description: json['description'] as String? ?? '',
         price: (json['price'] as num).toDouble(),
         rating: (json['rating'] as num).toDouble(),
         brand: json['brand'] as String?,
+        // Decision: a missing "tags" key becomes an empty list, so the UI can always loop over it.
         tags: (json['tags'] as List? ?? []).cast<String>(),
         thumbnail: json['thumbnail'] as String,
+        images: (json['images'] as List? ?? []).cast<String>(),
         dimensions: Dimensions.fromJson(json['dimensions'] as Map<String, dynamic>),
         reviews: (json['reviews'] as List)
             .map((e) => Review.fromJson(e as Map<String, dynamic>))
