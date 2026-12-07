@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:motion_lab/demos/explicit_demo.dart';
 import 'package:motion_lab/demos/implicit_demo.dart';
+import 'package:motion_lab/demos/staggered_demo.dart';
 
 void main() {
   group('ImplicitDemo', () {
@@ -8,7 +10,6 @@ void main() {
         (tester) async {
       await tester.pumpWidget(const MaterialApp(home: ImplicitDemo()));
 
-      // Before the tap: 100 wide.
       expect(tester.getSize(find.byType(AnimatedContainer)).width, 100);
 
       await tester.tap(find.byType(FloatingActionButton));
@@ -38,6 +39,29 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.widget<FadeTransition>(fadeFinder).opacity.value, 1.0);
+    });
+  });
+
+  group('Explicit and staggered', () {
+    testWidgets('Forward: after 1 s of a 2 s controller the text says 50 %',
+        (tester) async {
+      await tester.pumpWidget(const MaterialApp(home: ExplicitDemo()));
+
+      await tester.tap(find.text('Forward'));
+      await tester.pump(); // first frame starts the ticker
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(find.text('50 %'), findsOneWidget);
+    });
+
+    testWidgets('Staggered: box is 200 wide when the animation finishes',
+        (tester) async {
+      await tester.pumpWidget(const MaterialApp(home: StaggeredDemo()));
+
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+
+      expect(tester.getSize(find.byKey(const Key('stagger-box'))).width, 200);
     });
   });
 }
