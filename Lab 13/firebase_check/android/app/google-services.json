@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "510812783742",
+    "project_id": "motion-lab-gulhayo",
+    "storage_bucket": "motion-lab-gulhayo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:510812783742:android:7d4df98927f903ced7842f",
+        "android_client_info": {
+          "package_name": "com.example.firebase_check"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzC3LjTtwsL2nt7Ls91yiF1FAc9eLGAG4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
